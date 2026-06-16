@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpideR</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="hero {% if data %}searched{% endif %}">
+
+        <h1 class="logo">SpideR</h1>
+
+        <form method="POST" class="search-form">
+
+            <input
+                type="text"
+                name="query"
+                placeholder="Search documents..."
+                autocomplete="off"
+                required>
+
+            <button type="submit">
+                CRAWL
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if data %}
+
+    <div class="results-container">
+
+        <h3>Results for "{{ data.query }}"</h3>
+
+        {% if data.corrected_query %}
+            <p class="suggestion">
+                Did you mean:
+                <b>{{ data.corrected_query }}</b> ?
+            </p>
+        {% endif %}
+
+        {% if data.results %}
+
+            {% for result in data.results %}
+
+                <div class="result-card">
+
+                    <h3>
+                        <a class="result-title"
+                            href="#"
+                            data-path="{{ result.path }}"
+                            onclick="openFile(this.dataset.path); return false;">
+                                📄 {{ result.file }}
+                        </a>
+                    </h3>
+
+                    <p class="snippet">
+                        {{ result.snippet | safe }}
+                    </p>
+
+                    <p class="filepath">
+                        {{ result.path }}
+                    </p>
+
+                    <div class="actions">
+
+                        <a class="action-btn"
+                            href="#"
+                            data-path="{{ result.path }}"
+                            onclick="openLocation(this.dataset.path); return false;">
+                                Open Location
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No results found.</p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+<script>
+function openFile(path) {
+    fetch('/open?path=' + encodeURIComponent(path));
+}
+
+function openLocation(path) {
+    fetch('/open_location?path=' + encodeURIComponent(path));
+}
+</script>
+
+
+
+
+</body>
+
+</html>

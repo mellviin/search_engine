@@ -1,0 +1,2 @@
+Database normalization removes redundancy.
+SQL is used to query databases.  grace

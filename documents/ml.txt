@@ -1,0 +1,3 @@
+Machine learning uses data to train models.
+Regression is a machine learning algorithm.
+ml stores database
